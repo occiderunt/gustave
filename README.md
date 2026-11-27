@@ -79,7 +79,7 @@ up. It needs Xcode, XcodeGen, CocoaPods, and the Rust targets `aarch64-apple-ios
 - Package: `org.vellum.gustave`
 - Min SDK 24, target SDK 37
 - Artifact: `Gustave_1.1.0_android-arm64.apk` (5,944,775 bytes)
-- SHA-256: `9a95e40eb590f9a224dc9fff648c05030e776fdec4e24884f32b3ac029d6dde8`
+- SHA-256: `c78558e13e3650b16d7f4ccfe5239e8614499c816fa3842337c67973457e9db6`
 
 ## Storage
 
