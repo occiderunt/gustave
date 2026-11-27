@@ -530,7 +530,7 @@ export function SettingsScreen() {
     <>
       <header className="home-head" style={{ marginBottom: 18 }}>
         <p className="eyebrow">Housekeeping</p>
-        <h1 className="display">The study</h1>
+        <h1 className="display">Settings</h1>
       </header>
 
       <div className="stack">
