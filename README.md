@@ -1,6 +1,6 @@
 # Gustave
 
-A rustic pantry ledger for Android. Every jar accounted for.
+A rustic pantry ledger for phones. Every jar accounted for. We used to be Poirot. Now we are Gustave.
 
 Gustave keeps track of what is on your shelves: how much is left, when it needs using,
 and which shelf it lives on. Everything stays on the device. No accounts, no network,
