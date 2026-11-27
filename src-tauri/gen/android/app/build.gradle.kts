@@ -17,7 +17,7 @@ val signingProperties = Properties().apply {
 fun signingValue(env: String, prop: String): String =
     System.getenv(env) ?: signingProperties.getProperty(prop) ?: ""
 
-val keystorePath = signingValue("POIROT_KEYSTORE", "storeFile")
+val keystorePath = signingValue("GUSTAVE_KEYSTORE", "storeFile")
 
 val tauriProperties = Properties().apply {
     val propFile = file("tauri.properties")
@@ -28,10 +28,10 @@ val tauriProperties = Properties().apply {
 
 android {
     compileSdk = 37
-    namespace = "org.vellum.poirot"
+    namespace = "org.vellum.gustave"
     defaultConfig {
         manifestPlaceholders["usesCleartextTraffic"] = "false"
-        applicationId = "org.vellum.poirot"
+        applicationId = "org.vellum.gustave"
         minSdk = 24
         targetSdk = 37
         versionCode = tauriProperties.getProperty("tauri.android.versionCode", "1").toInt()
@@ -41,9 +41,9 @@ android {
         if (keystorePath.isNotEmpty()) {
             create("release") {
                 storeFile = file(keystorePath)
-                storePassword = signingValue("POIROT_KEYSTORE_PASSWORD", "storePassword")
-                keyAlias = signingValue("POIROT_KEY_ALIAS", "keyAlias")
-                keyPassword = signingValue("POIROT_KEY_PASSWORD", "keyPassword")
+                storePassword = signingValue("GUSTAVE_KEYSTORE_PASSWORD", "storePassword")
+                keyAlias = signingValue("GUSTAVE_KEY_ALIAS", "keyAlias")
+                keyPassword = signingValue("GUSTAVE_KEY_PASSWORD", "keyPassword")
             }
         }
     }

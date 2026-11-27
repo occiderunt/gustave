@@ -90,8 +90,10 @@ const paths: Record<string, ReactNode> = {
   ),
   settings: (
     <>
-      <circle cx="12" cy="12" r="3.25" />
-      <path d="M12 2.75v2.5M12 18.75v2.5M4.5 12H2M22 12h-2.5M5.4 5.4l1.8 1.8M16.8 16.8l1.8 1.8M18.6 5.4l-1.8 1.8M7.2 16.8l-1.8 1.8" />
+      <path d="M3.5 7.5h5M13.5 7.5h7M3.5 12h10M18.5 12h2M3.5 16.5h5M13.5 16.5h7" />
+      <circle cx="11" cy="7.5" r="2.5" />
+      <circle cx="16" cy="12" r="2.5" />
+      <circle cx="11" cy="16.5" r="2.5" />
     </>
   ),
   book: (

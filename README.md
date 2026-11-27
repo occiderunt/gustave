@@ -1,8 +1,8 @@
-# Poirot
+# Gustave
 
 A rustic pantry ledger for Android. Every jar accounted for.
 
-Poirot keeps track of what is on your shelves: how much is left, when it needs using,
+Gustave keeps track of what is on your shelves: how much is left, when it needs using,
 and which shelf it lives on. Everything stays on the device. No accounts, no network,
 no sync.
 
@@ -13,7 +13,7 @@ no sync.
 - **Items with quantities** — grams, kilos, litres, packs, jars, tins, loaves and so on,
   with sensible plurals.
 - **Use it up** — the home screen surfaces anything expiring soon or already past its date.
-- **Running low** — set a threshold per item and Poirot nudges you before it runs out.
+- **Running low** — set a threshold per item and Gustave nudges you before it runs out.
 - **Every item** — one searchable list with filters for due soon, running low and out.
 - **A note for later** — a line of context on any item ("the good one, two portions left").
 - **Backups** — copy the whole pantry as plain JSON and restore it anywhere.
@@ -54,8 +54,8 @@ npx tauri android build --apk --target aarch64
 
 The Android project lives in `src-tauri/gen/android`. Release signing reads
 `src-tauri/gen/android/app/keystore.properties`, or the environment variables
-`POIROT_KEYSTORE`, `POIROT_KEYSTORE_PASSWORD`, `POIROT_KEY_ALIAS` and
-`POIROT_KEY_PASSWORD`. Signing is optional: without a keystore the release APK still
+`GUSTAVE_KEYSTORE`, `GUSTAVE_KEYSTORE_PASSWORD`, `GUSTAVE_KEY_ALIAS` and
+`GUSTAVE_KEY_PASSWORD`. Signing is optional: without a keystore the release APK still
 builds, unsigned.
 
 iOS (simulator, then device):
@@ -67,7 +67,7 @@ npx tauri ios build            # needs a development team for signing
 ```
 
 The iOS project lives in `src-tauri/gen/apple`, which is the
-[poirot-ios](https://github.com/occiderunt/poirot-ios) repository checked out as a
+[gustave-ios](https://github.com/occiderunt/gustave-ios) repository checked out as a
 submodule, because the generated Xcode project references the Rust crate two levels
 up. It needs Xcode, XcodeGen, CocoaPods, and the Rust targets `aarch64-apple-ios`,
 `aarch64-apple-ios-sim` and `x86_64-apple-ios`. Build products (`build/`,
@@ -75,19 +75,19 @@ up. It needs Xcode, XcodeGen, CocoaPods, and the Rust targets `aarch64-apple-ios
 
 ## Release
 
-- Version: 1.0.2
-- Package: `org.vellum.poirot`
+- Version: 1.1.0
+- Package: `org.vellum.gustave`
 - Min SDK 24, target SDK 37
-- Artifact: `Poirot_1.0.2_android-arm64.apk` (5,943,918 bytes)
-- SHA-256: `75bee5781bec4d5b242ad6adb8b78adb31ac2c47ded28862b97dd80212c49add`
+- Artifact: `Gustave_1.1.0_android-arm64.apk` (5,944,775 bytes)
+- SHA-256: `9a95e40eb590f9a224dc9fff648c05030e776fdec4e24884f32b3ac029d6dde8`
 
 ## Storage
 
-The pantry lives in `localStorage` under `poirot.pantry.v1`. A first launch seeds five
+The pantry lives in `localStorage` under `gustave.pantry.v1`. A first launch seeds five
 shelves and a small demo pantry so the app is never empty. The JSON backup is the
 portable format; `{ "version": 1, "shelves": [...], "items": [...] }`.
 
 ## Screenshots
 
-QA captures live in `../scratch/poirot/` during development. Browser shots come from
+QA captures live in `../scratch/gustave/` during development. Browser shots come from
 `node scripts/shot.mjs` (phone 390x844 and desktop 1280x900).

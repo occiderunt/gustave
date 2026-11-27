@@ -1,0 +1,7 @@
+{
+  "fill" : { "automatic-gradient" : "srgb:0.70588,0.33333,0.17647,1.00000" },
+  "groups" : [
+    { "layers" : [ { "image-name" : "mark-big.svg", "name" : "mark", "glass" : true } ], "shadow" : { "kind" : "neutral", "opacity" : 0.4 } }
+  ],
+  "supported-platforms" : { "squares" : "shared" }
+}

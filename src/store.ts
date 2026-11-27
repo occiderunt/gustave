@@ -254,11 +254,21 @@ function makePantry(): Pantry {
 
 // ---- persistence -----------------------------------------------------------
 
-const KEY = "poirot.pantry.v1";
+const KEY = "gustave.pantry.v1";
+// Pantries saved before the rename live under the old key. Read it once and
+// move the lot across so nobody loses a shelf on upgrade.
+const LEGACY_KEY = "poirot.pantry.v1";
 
 function load(): Pantry {
   try {
-    const raw = localStorage.getItem(KEY);
+    let raw = localStorage.getItem(KEY);
+    if (!raw) {
+      raw = localStorage.getItem(LEGACY_KEY);
+      if (raw) {
+        localStorage.setItem(KEY, raw);
+        localStorage.removeItem(LEGACY_KEY);
+      }
+    }
     if (!raw) return makePantry();
     const parsed = JSON.parse(raw) as Pantry;
     if (!parsed || !Array.isArray(parsed.shelves) || !Array.isArray(parsed.items)) {
@@ -281,7 +291,7 @@ function save(pantry: Pantry) {
 export function parseImport(raw: string): Pantry {
   const parsed = JSON.parse(raw) as Pantry;
   if (!parsed || !Array.isArray(parsed.shelves) || !Array.isArray(parsed.items)) {
-    throw new Error("That does not look like a Poirot backup.");
+    throw new Error("That does not look like a Gustave backup.");
   }
   const shelves: Shelf[] = parsed.shelves.map((s) => ({
     id: String(s.id),

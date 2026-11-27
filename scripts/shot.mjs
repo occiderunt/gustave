@@ -1,13 +1,14 @@
-// Phone-size QA for Poirot: serves dist/, seeds the demo pantry, and
+// Phone-size QA for Gustave: serves dist/, seeds the demo pantry, and
 // walks the main screens taking screenshots at 390x844 @2x.
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import puppeteer from "puppeteer-core";
 
-const ROOT = "/Users/family/.local/share/vellum/assistants/vellum-spry-vole-7twl1m/.vellum/workspace/poirot";
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = path.join(ROOT, "dist");
-const OUT = "/Users/family/.local/share/vellum/assistants/vellum-spry-vole-7twl1m/.vellum/workspace/scratch/poirot";
+const OUT = path.resolve(ROOT, "..", "scratch", "gustave");
 const CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const MIME = {
   ".html": "text/html; charset=utf-8",
@@ -44,6 +45,9 @@ const browser = await puppeteer.launch({
 });
 
 const page = await browser.newPage();
+const SCHEME = process.env.SCHEME === "dark" ? "dark" : "light";
+const SUFFIX = SCHEME === "dark" ? "-dark" : "";
+await page.emulateMediaFeatures([{ name: "prefers-color-scheme", value: SCHEME }]);
 const problems = [];
 page.on("console", (m) => {
   if (m.type() === "error") problems.push(`console: ${m.text()}`);
@@ -54,7 +58,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function shot(name) {
   await wait(420);
-  await page.screenshot({ path: path.join(OUT, `${name}.png`) });
+  await page.screenshot({ path: path.join(OUT, `${name}${SUFFIX}.png`) });
   const overflow = await page.evaluate(
     () => document.documentElement.scrollWidth - window.innerWidth,
   );

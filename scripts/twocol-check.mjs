@@ -1,0 +1,22 @@
+import http from 'node:http';
+import fs from 'node:fs';
+import path from 'node:path';
+import puppeteer from 'puppeteer-core';
+const DIST = '/Users/family/.local/share/vellum/assistants/vellum-spry-vole-7twl1m/.vellum/workspace/gustave/dist';
+const MIME={'.html':'text/html','.js':'text/javascript','.css':'text/css','.png':'image/png','.svg':'image/svg+xml','.woff2':'font/woff2'};
+const srv=http.createServer((q,r)=>{let f=path.join(DIST,decodeURIComponent(new URL(q.url,'http://x').pathname));if(!path.extname(f))f=path.join(DIST,'index.html');if(!fs.existsSync(f)){r.writeHead(404);return r.end();}r.writeHead(200,{'content-type':MIME[path.extname(f)]||'application/octet-stream'});fs.createReadStream(f).pipe(r);});
+await new Promise(r=>srv.listen(4477,r));
+const b=await puppeteer.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:'new',defaultViewport:{width:390,height:844,deviceScaleFactor:2,isMobile:true,hasTouch:true}});
+const p=await b.newPage();
+await p.goto('http://localhost:4477/',{waitUntil:'networkidle0'});
+await p.waitForSelector('.shelf-tile');
+const measure=async()=>p.evaluate(()=>{const a=document.querySelector('#item-expiry').getBoundingClientRect(),c=document.querySelector('#item-low').getBoundingClientRect();const col=document.querySelectorAll('.two-col > *');return {expiry:[Math.round(a.left),Math.round(a.right)],low:[Math.round(c.left),Math.round(c.right)],overlap:Math.round(a.right-c.left),colW:[...col].map(e=>Math.round(e.getBoundingClientRect().width))};});
+// open the New item sheet
+await p.evaluate(()=>document.querySelector('.fab').click());
+await p.waitForSelector('#item-expiry');
+console.log('fixed   ', JSON.stringify(await measure()));
+await p.screenshot({path:'/Users/family/.local/share/vellum/assistants/vellum-spry-vole-7twl1m/.vellum/workspace/gustave/scratch/icon-composer/newitem-fixed.png'});
+await p.addStyleTag({content:'.two-col > * { min-width: auto !important }'});
+console.log('pre-fix ', JSON.stringify(await measure()));
+await p.screenshot({path:'/Users/family/.local/share/vellum/assistants/vellum-spry-vole-7twl1m/.vellum/workspace/gustave/scratch/icon-composer/newitem-before.png'});
+await b.close();srv.close();

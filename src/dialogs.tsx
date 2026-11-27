@@ -641,7 +641,7 @@ export function ConfirmDialog({
             </button>
             <button
               className="btn"
-              style={{ background: "var(--danger)", color: "#fff6e9", borderColor: "#7e2a21" }}
+              style={{ background: "var(--danger)", color: "var(--on-accent)", borderColor: "color-mix(in srgb, var(--danger) 55%, #000)" }}
               onClick={() => {
                 action();
                 nav.setModal(null);

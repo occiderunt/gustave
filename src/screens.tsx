@@ -13,7 +13,7 @@ import {
   type Shelf,
 } from "./store";
 
-export const VERSION = "1.0.2";
+export const VERSION = "1.1.0";
 
 // ---------- small pieces ----------------------------------------------------
 
@@ -166,7 +166,7 @@ export function HomeScreen({ onSeeSoon }: { onSeeSoon: () => void }) {
       <div className="topbar">
         <span className="wordmark">
           <Mark size={32} />
-          <span className="wordmark-text">Poirot</span>
+          <span className="wordmark-text">Gustave</span>
         </span>
         <span className="topbar-spacer" />
         <button
@@ -186,7 +186,7 @@ export function HomeScreen({ onSeeSoon }: { onSeeSoon: () => void }) {
         </h1>
         <p className="lede">
           {total === 0 ? (
-            <>The shelves are bare. Add the first thing and Poirot will keep the ledger.</>
+            <>The shelves are bare. Add the first thing and Gustave will keep the ledger.</>
           ) : (
             <>
               <strong>{total}</strong> {total === 1 ? "item" : "items"} across{" "}
@@ -436,7 +436,7 @@ export function ItemsScreen({
           title={query ? "No such thing" : "Nothing here"}
           body={
             query
-              ? "Poirot checked every shelf. Try a shorter word."
+              ? "Gustave checked every shelf. Try a shorter word."
               : "This shelf of the ledger is empty for now."
           }
         />
@@ -582,7 +582,7 @@ export function SettingsScreen() {
             })
           }
         >
-          <span className="setting-ico" style={{ background: "#f3ded8", color: "var(--danger)" }}>
+          <span className="setting-ico" style={{ background: "color-mix(in srgb, var(--danger) 14%, transparent)", color: "var(--danger)" }}>
             <Icon name="trash" size={19} />
           </span>
           <span className="setting-main">
@@ -595,7 +595,7 @@ export function SettingsScreen() {
 
       <div className="about-card">
         <Mark size={44} />
-        <h3>Poirot</h3>
+        <h3>Gustave</h3>
         <p className="tag">Every jar accounted for.</p>
         <p className="hint" style={{ margin: "0 auto", maxWidth: "30ch" }}>
           A quiet little ledger for the kitchen. No accounts, no sync, no nonsense. Your pantry

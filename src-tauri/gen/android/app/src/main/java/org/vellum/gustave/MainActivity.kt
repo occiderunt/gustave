@@ -1,4 +1,4 @@
-package org.vellum.poirot
+package org.vellum.gustave
 
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
